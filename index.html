@@ -194,8 +194,8 @@ input[type=text],textarea{width:100%;min-height:54px;border:3px solid var(--deep
 #fg .g-body{transform-origin:560px 1200px;transition:transform .6s cubic-bezier(.3,1.7,.5,1);transform:scaleX(var(--fat,1))}
 #fg.gulp .g-body{animation:gulp .7s}@keyframes gulp{35%{transform:scaleX(calc(var(--fat,1)*1.07)) scaleY(.985)}70%{transform:scaleX(calc(var(--fat,1)*.98))}}
 #fg .slip{opacity:0}
-#fg.fly .slip{animation:fly .75s cubic-bezier(.4,0,.7,1) forwards}
-@keyframes fly{0%{opacity:1;transform:translate(1700px,150px) rotate(30deg) scale(4.6)}80%{opacity:1}100%{opacity:1;transform:translate(960px,560px) rotate(-20deg) scale(2)}}
+#fg.fly .slip{animation:fly 2.1s linear forwards}
+@keyframes fly{0%{opacity:0;transform:translate(1215px,1010px) scale(.3)}9%{opacity:1;transform:translate(1215px,965px) rotate(-3deg) scale(1.06)}14%,52%{opacity:1;transform:translate(1215px,975px) rotate(-3deg)}76%{opacity:1;transform:translate(1480px,560px) rotate(16deg) scale(.6)}96%{opacity:1;transform:translate(1010px,590px) rotate(-24deg) scale(.24)}100%{opacity:0;transform:translate(940px,590px) rotate(-30deg) scale(.16)}}
 #fform{display:grid;gap:12px;max-width:470px}
 #fmsg{font:400 28px/1.1 var(--hand);min-height:1.15em}
 .eaten{background:var(--deep);color:var(--paper);padding:26px 0 30px;position:relative}
@@ -213,7 +213,7 @@ input[type=text],textarea{width:100%;min-height:54px;border:3px solid var(--deep
   <g class="g-pupil"><ellipse cx="678" cy="386" rx="11" ry="34" fill="#0b1c1c"/></g><circle cx="694" cy="368" r="8" fill="#fff"/><circle cx="664" cy="402" r="4" fill="#fff" opacity=".7"/>
   <path class="g-lid" d="M612 402Q634 344 680 336 730 342 746 394 724 424 676 432 632 428 612 402Z" fill="#1f6b3d" stroke="#0b2a2c" stroke-width="6"/></g></g></g>
 </g>
-<g class="slip"><rect x="-34" y="-20" width="68" height="40" fill="#fffaf0" stroke="#0c2f33" stroke-width="3"/><path d="M-22-7h44M-22 5h30" stroke="#0c2f33" stroke-width="4"/></g></svg></div>
+<g class="slip"><path d="M-318-148L312-156 322 146-310 156Z" fill="#fffaf0" stroke="#0c2f33" stroke-width="9" stroke-linejoin="round"/><g id="sliptext" fill="#0c2f33" text-anchor="middle" style="font-family:var(--hand)"></g></g></svg></div>
  <div class="eaten"><div class="in"><h3 id="etitle">Nothing in his stomach yet</h3><ul id="slips"></ul></div></div></section>
 
 <style>
@@ -237,7 +237,7 @@ input[type=text],textarea{width:100%;min-height:54px;border:3px solid var(--deep
 <canvas id="sky" aria-hidden="true"></canvas>
 <script>
 {
-const CFG={"api":"https://script.google.com/macros/s/AKfycbzne0ZU6S91RyvZt9RYzH6qgf7ioNFR9voQJxAFrEvBWd7xZim8QXnIF9lDSYN1ayq8/exec","site":"https://jmrhodes42.github.io/running-late/","lock":{"s":"jdbFGODBQTFf37iRAdC3VQ==","i":"EKE4QRuAYIDRcITt","d":"RUmE+HjzmX5OBCEeCJDKWNlppGCBy9pYD6n7AprGn/M11RBJknOC2wTZDuUr1/IcYu9LoDzwSuY2nNAzCdWACl3R3qVjAf8NIwQwBa4o+SoKDKxrl1RVyujOFTaUQ3U="}};let SAMPLE={guests:[],fed:[]};
+const CFG={"api":"https://script.google.com/macros/s/AKfycbzne0ZU6S91RyvZt9RYzH6qgf7ioNFR9voQJxAFrEvBWd7xZim8QXnIF9lDSYN1ayq8/exec","site":"https://jmrhodes42.github.io/running-late/","lock":{"s":"jXA7G3Awu0atwD7vgV0bWw==","i":"bGlH62OFDbnlM3IX","d":"mThpU1aUF7rWGHbQkd43YiZI9Eb2JJZkl1f6J3yX3jcs3HTW5SXjUSOSbTnmEId3RFFYh/Wag3GIIM6rBq3J7uH2SWEQaIgail2k/LkAIEExcQXVq0AQe1Xw/csWVQM="}};let SAMPLE={guests:[],fed:[]};
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('late.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('late.'+k,JSON.stringify(v))}catch{}}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -335,7 +335,7 @@ let me=store.get('me',null)||{id:Array.from(crypto.getRandomValues(new Uint8Arra
 store.set('me',me);
 async function call(body){if(!CFG.api){const d=store.get('demo',{guests:[],fed:[]});if(body?.a==='rsvp'){d.guests=d.guests.filter(g=>!g.mine);d.guests.push({...body.g,mine:true})}if(body?.a==='feed')d.fed.push(body.t);store.set('demo',d);return d}
  const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(body?CFG.api:`${CFG.api}?k=${encodeURIComponent(key)}&id=${me.id}&z=${Date.now()}`,body?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,k:key,id:me.id}),signal:c.signal}:{signal:c.signal}),j=await r.json();if(!j.ok)throw Error(j.error||'no');return j}finally{clearTimeout(t)}}
-async function load(){if(!secret||busy)return;try{const d=await call();if(!busy){data=d;paint()}}catch{if(!data.guests.length)$('tally').textContent='Can’t reach the guest list right now. Try again in a minute.'}}
+async function load(){if(!secret||busy)return;try{const d=await call();if(!busy&&JSON.stringify(d)!==JSON.stringify(data)){data=d;paint()}else if(!busy&&!data.guests.length)paint()}catch{if(!data.guests.length)$('tally').textContent='Can’t reach the guest list right now. Try again in a minute.'}}
 const view=()=>sample?{guests:[...data.guests,...SAMPLE.guests],fed:[...SAMPLE.fed,...data.fed]}:data;
 const things=g=>[...(g.b||[]).filter(k=>label[k]).map(k=>label[k].toLowerCase()),...(g.x?[g.x]:[])];
 $('dishes').innerHTML=MENU.map(([k,n],i)=>`<button type="button" class="dish" id="d-${k}" aria-pressed="false"><i class="pl" style="background-position:${i%4*100/3}% ${(i/4|0)*50}%"></i><span class="top"></span><span class="lip"></span><span class="lbl">${n}</span><span class="who"></span><span class="leg"></span></button>`).join('');
@@ -356,7 +356,7 @@ if(me.n){$('name').value=me.n;$('other').value=me.x||'';$('m').value=me.m||'';$(
 const showc=()=>{$('c').textContent=heads;$('more').style.display=radio('s')==='no'?'none':'grid'};showc();
 $('less').onclick=()=>{heads=Math.max(1,heads-1);showc()};$('plus').onclick=()=>{heads=Math.min(12,heads+1);showc()};
 document.querySelectorAll('input[name=s]').forEach(e=>e.onchange=showc);
-$('rsvp').onsubmit=async e=>{e.preventDefault();const n=$('name').value.trim();if(!n){$('msg').textContent='Need a name on it.';$('name').focus();return}ac();
+$('rsvp').onsubmit=async e=>{e.preventDefault();const n=$('name').value.trim();if(!n){$('msg').textContent='Need a name on it.';$('name').focus();return}ac();document.activeElement?.blur?.();
  const s=radio('s'),g={n,s,c:s==='no'?0:heads,b:s==='no'?[]:[...picks],x:s==='no'?'':$('other').value.trim(),r:s==='no'?'ok':radio('r'),m:$('m').value.trim(),t:s==='no'?'':$('song').value.trim()};busy++;$('send').disabled=true;$('msg').textContent='Lighting the fuse.';
  try{const d=await call({a:'rsvp',g});me={...me,...g};store.set('me',me);data=d;seen.delete(n+s);$('send').textContent='Update and relight';
   if(s==='no'){$('msg').textContent='Noted. The gator’s taking your plate.';paint()}else{$('msg').textContent='You’re on the list. Come back here any time to change it.';if(!still)boom(innerWidth/2,innerHeight*.36,n,innerHeight);setTimeout(()=>{paint();$('who').scrollIntoView()},still?0:1900)}}
@@ -364,8 +364,16 @@ $('rsvp').onsubmit=async e=>{e.preventDefault();const n=$('name').value.trim();i
 
 /* ---------- feed ---------- */
 const fg=$('fg');$('bite').oninput=()=>fg.classList.toggle('open',!!$('bite').value.trim());
-$('fform').onsubmit=async e=>{e.preventDefault();const t=$('bite').value.trim();if(!t){$('fmsg').textContent='He can’t eat nothing.';return}ac();$('fbtn').disabled=true;busy++;$('fmsg').textContent='';fg.classList.add('open','fly');if(innerWidth<860)fg.scrollIntoView({block:'center'});
- const p=call({a:'feed',t}).then(d=>[d],()=>null);await new Promise(r=>setTimeout(r,still?0:740));fg.classList.remove('open','fly');fg.classList.add('gulp');setTimeout(()=>fg.classList.remove('gulp'),760);thud(200,.09,.5);noise(.08,1800,.5,1);setTimeout(()=>thud(90,.2,.4),170);navigator.vibrate?.([25,60,40]);const r=await p;busy--;$('fbtn').disabled=false;
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+/* close the keyboard, bring him to the middle of the screen, and wait until the page has really stopped */
+async function lookAt(e){document.activeElement?.blur?.();const vv=window.visualViewport,vh=()=>vv?.height||innerHeight;let h=vh(),same=0;for(let i=0;i<14&&same<3;i++){await nap(60);const n=vh();same=Math.abs(n-h)<2?same+1:0;h=n}
+ const b=e.getBoundingClientRect(),go=b.top+b.height/2-vh()/2;if(Math.abs(go)>24)scrollBy({top:go,behavior:still?'instant':'smooth'});let y=scrollY;same=0;for(let i=0;i<40&&same<4;i++){await nap(50);same=Math.abs(scrollY-y)<1?same+1:0;y=scrollY}}
+function writeSlip(t){const words=t.split(/\s+/).flatMap(w=>w.match(/.{1,18}/g)||[]);let size,lines;for(size of[165,130,104,88,74,62,52]){const max=Math.floor(590/(size*.47));lines=[''];for(const w of words){const l=lines[lines.length-1];if(l&&(l+' '+w).length>max)lines.push(w);else lines[lines.length-1]=l?l+' '+w:w}if(lines.length*size*1.04<=270&&lines.every(l=>l.length<=max))break}
+ $('sliptext').replaceChildren(...lines.map((l,i)=>{const x=document.createElementNS('http://www.w3.org/2000/svg','text');x.setAttribute('font-size',size);x.setAttribute('y',(i-(lines.length-1)/2)*size*1.04+size*.32);x.textContent=l;return x}))}
+$('fform').onsubmit=async e=>{e.preventDefault();const t=$('bite').value.trim();if(!t){$('fmsg').textContent='He can’t eat nothing.';return}ac();$('fbtn').disabled=true;busy++;$('fmsg').textContent='';fg.classList.remove('open');
+ const p=call({a:'feed',t}).then(d=>[d],()=>null);writeSlip(t);await lookAt(fg);
+ if(!still){fg.classList.add('fly');await nap(1050);fg.classList.add('open');await nap(960)}
+ fg.classList.remove('open','fly');fg.classList.add('gulp');setTimeout(()=>fg.classList.remove('gulp'),760);thud(200,.09,.5);noise(.08,1800,.5,1);setTimeout(()=>thud(90,.2,.4),170);navigator.vibrate?.([25,60,40]);const r=await p;busy--;$('fbtn').disabled=false;
  if(r){data=r[0];$('bite').value='';const L=['Gone.','He didn’t even chew.','He’d like another.','That one was tough.','Never happened.'];$('fmsg').textContent=L[data.fed.length%L.length];paint()}else{$('fmsg').textContent='He spit it out. Try again.'}};
 
 /* ---------- when, share, calendar ---------- */
