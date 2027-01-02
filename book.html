@@ -2616,7 +2616,7 @@ async function tellSheet(m,who,own=who){if(bad){if(!--pend){bad=0;load()}return}
  offline('');if(pend||who!==cur){if(!pend)load();return}
  /* same result it already showed, so don't show it twice */
  if(m.do==='settle'&&r.s.last)store.set('seen'+cur,r.s.last.no+'|'+r.s.last.net.join());take(r.s)}
-function take(s){const first=!S,old=S;S=s;paint();remember();if(s.me<0)return;
+function take(s){const first=!S,old=S;S=s;if(CFG.api&&s.me<0&&cur===me.id){/* not in this game yet, or the scores got cleared: forget who this phone was playing for last time */seats=[];store.set('seats',seats);store.set('si',{});store.set('al'+cur,[]);store.set('seen'+cur,null);store.set('last',null)}paint();remember();if(s.me<0)return;
  const l=s.last,lk=l&&l.no+'|'+l.net.join(),seen=store.get('seen'+cur,null);if(l&&lk!==seen){store.set('seen'+cur,lk);if(!first&&!(old.last&&old.last.no>l.no))result(l)}
  if(s.end&&!old?.end&&!first){if($('show').hidden)finale();else after=finale}
  if(!first&&!s.end&&!s.stole&&old.hat===s.me&&s.hat!=null&&s.hat!==s.me)Q.push({who:cur,t:`${s.P[s.hat].name} took your crown.`,m:'Take it off and hand it over, Your Highness.'});
