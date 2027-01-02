@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Gator's Book</title>
+<title>Schmeckle Chomp</title>
+<meta name="description" content="Bets. Dares. Somebody gets chomped.">
+<meta property="og:title" content="Schmeckle Chomp"><meta property="og:description" content="Bets. Dares. Somebody gets chomped."><meta property="og:type" content="website">
+<meta property="og:url" content="https://jmrhodes42.github.io/running-late/book.html"><meta property="og:image" content="https://jmrhodes42.github.io/running-late/play.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Schmeckle Chomp. A gator in a top hat with his mouth open"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A party betting game run by an alligator in a top hat. Friends bet pretend money on beer pong from their own phones, dare each other and fight over a crown. Last place gets eaten. Looks like an illustrated marsh at sunset. Works like a sportsbook, scoreboard and party game in one page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -58,7 +61,7 @@ header>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 </g>
 </svg></g>
  <path d="M-800 248Q0 243 200 247T1200 245V272H-800Z" fill="#155557"/><path d="M-800 262Q0 256 200 260T1200 258V272H-800Z" fill="#0c2f33"/><g id="grass"></g></svg>
- <div class="bank"><h1>The Gator’s Book</h1><button id="who" hidden></button><div class="n" id="chips">0</div><p id="sub">schmeckles</p><span id="hat"></span></div></header>
+ <div class="bank"><h1>Schmeckle Chomp</h1><button id="who" hidden></button><div class="n" id="chips">0</div><p id="sub">schmeckles</p><span id="hat"></span></div></header>
 <div id="forwho" hidden></div><div id="off" role="status" hidden></div>
 
 <style>
@@ -2520,10 +2523,10 @@ let ui={},S=null,tab='bet',busy=0,DEMO=null,cur=me.id,seats=store.get('seats',[]
 async function call(m){if(!CFG.api){const id=cur;if(m){const t=JSON.parse(JSON.stringify(DEMO));try{play(t,id,m,Math.random,Date.now())}catch(e){return{ok:false,say:e.message.slice(1)}}DEMO=t;store.set('bookdemo12',DEMO)}return{ok:true,s:JSON.parse(JSON.stringify(view(DEMO,id)))}}
  const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(m?CFG.api:`${CFG.api}?a=book&k=${encodeURIComponent(key)}&id=${cur}&v=${S?S.n+(S.me<0?'x':''):''}&z=${Date.now()}`,m?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'book',k:key,id:cur,m}),signal:c.signal}:{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
 function offline(t){$('off').hidden=!t;$('off').textContent=t||''}
-async function load(){if(busy)return;try{const r=await call();if(busy)return;if(r.error==='key')return gate();if(!r.ok)throw 0;offline('');if(!r.same)take(r.s)}catch{offline(S?'Lost the signal. Trying again.':'Can’t reach the Book. Trying again.')}}
+async function load(){if(busy)return;try{const r=await call();if(busy)return;if(r.error==='key')return gate();if(!r.ok)throw 0;offline('');if(!r.same)take(r.s)}catch{offline(S?'Lost the signal. Trying again.':'Can’t reach the game. Trying again.')}}
 /* every tap goes through here. Returns true if it stuck. */
 const swap=id=>{cur=id;S=null;Q=[];busy=0;return load()};
-async function act(m,err){if(busy)return false;busy++;document.body.style.cursor='progress';try{const r=await call(m);if(r.ok){offline('');take(r.s);return true}const t=r.say||'That didn’t go through. Try again.';err?err.textContent=t:tell(t);return false}catch{const t='No answer from the Book. Check the board before you tap it again.';err?err.textContent=t:tell(t);return false}finally{busy--;document.body.style.cursor='';setTimeout(pump,50)}}
+async function act(m,err){if(busy)return false;busy++;document.body.style.cursor='progress';try{const r=await call(m);if(r.ok){offline('');take(r.s);return true}const t=r.say||'That didn’t go through. Try again.';err?err.textContent=t:tell(t);return false}catch{const t='No answer. Check the score before you tap it again.';err?err.textContent=t:tell(t);return false}finally{busy--;document.body.style.cursor='';setTimeout(pump,50)}}
 function take(s){const first=!S,old=S;S=s;paint();if(s.me<0)return;
  const l=s.last,lk=l&&l.no+'|'+l.net.join(),seen=store.get('seen'+cur,null);if(l&&lk!==seen){store.set('seen'+cur,lk);if(!first&&!(old.last&&old.last.no>l.no))result(l)}
  if(s.end&&!old?.end&&!first){if($('show').hidden)finale();else after=finale}
@@ -2539,7 +2542,7 @@ function news(s,first){const k='al'+cur,had=store.get(k,[]),now=[],me=s.me,nmr=i
   if(c.st==='done'&&(c.d?c.t===me:c.t===me||c.p===me))add(id+'done',{t:c.w===me?(c.d?'You got paid.':'You won the bet.'):(c.d?'No pay on that dare.':'You lost the bet.'),b:c.x,m:c.w===me?`+${c.amt} schmeckles.`:c.d?`${nmr(c.p)} says you didn’t do it.`:`-${c.amt} schmeckles.`},false)}
  if(!s.end)for(const o of [...s.O].reverse())if(o.st==='on'&&o.p!==me&&(o.t===me||o.k==='decree'))add(`o${o.i}|${o.p}|${o.x}`,o.k==='decree'?{t:`${nmr(o.p)} has the crown and says:`,b:o.x,m:'You have to until the next game ends.'}:{t:`${nmr(o.p)} bought ${STORE[o.k][0].toLowerCase()} on you.`,b:o.x,m:STORE[o.k][2]});
  if(now.length)store.set(k,[...had,...now].slice(-150));pump()}
-function pump(){document.title=(Q.length?`(${Q.length}) `:'')+'The Gator’s Book';if(!Q.length||dlg.open||!$('show').hidden||document.hidden||busy)return;const e=Q.shift();document.title=(Q.length?`(${Q.length}) `:'')+'The Gator’s Book';if(e.who!==cur)return pump();
+function pump(){document.title=(Q.length?`(${Q.length}) `:'')+'Schmeckle Chomp';if(!Q.length||dlg.open||!$('show').hidden||document.hidden||busy)return;const e=Q.shift();document.title=(Q.length?`(${Q.length}) `:'')+'Schmeckle Chomp';if(e.who!==cur)return pump();
  const c=e.c!=null&&S.C.find(c=>c.i===e.c);if(e.c!=null&&c?.st!=='ask')return pump();
  sheet(`<h2>${esc(e.t)}</h2>${e.b?`<p class="say">${esc(e.b)}</p>`:''}<p>${esc(e.m)}</p><p class="err" id="er" role="alert"></p>${c?`<button class="btn" id="yes">${c.d?'I’ll do it':'I’m in'}</button><button class="btn alt" id="nah">No way</button><button class="link" data-x>Later</button>`:'<button class="btn gold" data-x>Got it</button>'}`);
  if(c){$('yes').onclick=async()=>{if(await act({do:'take',i:c.i},$('er')))shut()};$('nah').onclick=async()=>{if(await act({do:'pass',i:c.i},$('er')))shut()}}
@@ -2560,7 +2563,7 @@ const seatOf=i=>{const x=store.get('si',{})[i];return x&&S.P[i]&&x.n===S.P[i].na
 const askCard=c=>`<div class="card hot"><h3>${nm(c.p)} ${c.d?'dared you':'bet you'}</h3><p class="say">${esc(c.x)}</p><p>${c.d?`Do it, get ${c.amt}.`:`Winner gets ${c.amt*2}.`}</p><div class="row">${B('take:'+c.i,c.d?'I’ll do it':'I’m in')}${B('pass:'+c.i,'No way','alt')}</div></div>`;
 /* Play: one question at a time */
 function play_(){const G=S.G,h=[],p=S.P[S.me],all=S.P.map((q,i)=>({...q,i}));
- if(S.end){$('bet').innerHTML=`<h2>${nm(S.end.w)} wins!</h2>${S.end.l.length?`<p>The gator ate ${team(S.end.l)}.</p>`:''}${B('finale','Show me again','gold xl')}${B('again','Keep playing','alt')}<p class="small"><button class="link" data-a="oops">Oops, wrong winner</button></p>`;return}
+ if(S.end){$('bet').innerHTML=`<h2>${nm(S.end.w)} wins!</h2>${S.end.l.length?`<p>The gator chomped ${team(S.end.l)}.</p>`:''}${B('finale','Show me again','gold xl')}${B('again','Keep playing','alt')}<p class="small"><button class="link" data-a="oops">Oops, wrong winner</button></p>`;return}
  h.push(...dareCards());
  for(const q of all.filter(q=>q.dare))h.push(`<div class="card hot"><h3>${q.i===S.me?'You have to:':`Did ${esc(q.name)} do this?`}</h3><p class="say">${esc(q.dare)}</p>${q.i===S.me?`<p>When a friend taps “Yes,” you get ${LOAN}.</p>`:`<div class="row">${B('saw:'+q.i,'Yes, I saw it','alt')}</div>`}</div>`);
  if(p.c<10&&!p.dare&&!(G&&G.bets.some(b=>b.p===S.me))&&!S.C.some(c=>(c.st==='on'&&(c.p===S.me||(c.t===S.me&&!c.d)))||(c.st==='ask'&&c.p===S.me)))h.push(`<div class="card hot"><h3>You’re out!</h3><p>Do something silly and the gator gives you ${LOAN}.</p><div class="row">${B('loan','OK, what?')}</div></div>`);
@@ -2577,7 +2580,7 @@ function play_(){const G=S.G,h=[],p=S.P[S.me],all=S.P.map((q,i)=>({...q,i}));
    h.push(`<div class="card"><p><b>Everybody done betting?</b> Go Eye 2 Eye, then tap this.</p><div class="row">${B('lock','Start the game','gold')}</div></div><p class="small"><button class="link" data-a="scrap">Cancel this game</button></p>`)}
   else h.push(`<h2>Who won?</h2><p>Tap the winner when the game’s over.</p><div class="vs">${face('A',G.a,'call')}${face('B',G.b,'call')}</div>${onIt}<p class="small"><button class="link" data-a="unlock">Go back to betting</button><button class="link" data-a="scrap">Cancel this game</button></p>`)}
  if(S.hat!=null&&S.hat!==S.me){const o=S.O.find(o=>o.k==='decree'&&o.st==='on'&&o.p===S.hat);h.push(`<div class="card"><h3>${CROWN} ${nm(S.hat)} ${o?'says':'has the crown'}</h3>${o?`<p class="say">${esc(o.x)}</p>`:''}<div class="row">${B('steal',`Steal the crown for ${STORE.hat[1]}`,'alt')}</div></div>`)}
- h.push(`<p class="small">${!G&&S.champ?'<button class="link" data-a="undo">Oops, wrong winner</button>':''}<button class="link" data-a="how">How do I play?</button></p>`);$('bet').innerHTML=h.join('')}
+ h.push(`<p class="small">${!G&&S.champ?'<button class="link" data-a="undo">Oops, wrong winner</button>':''}${S.end?'':'<button class="link" data-a="invite">Add a friend</button>'}<button class="link" data-a="how">How do I play?</button></p>`);$('bet').innerHTML=h.join('')}
 function dareCards(){return S.C.map(c=>{const mine=c.p===S.me,at=c.t===S.me;if(c.st==='ask'&&at)return askCard(c);
   if(c.d&&mine&&(c.st==='on'||(c.st==='ask'&&seatOf(c.t))))return`<div class="card hot"><h3>Did ${nm(c.t)} do it?</h3><p class="say">${esc(c.x)}</p><div class="row">${B('did:'+c.i,`Yes, pay ${c.amt}`)}${B('didnt:'+c.i,'Nope','alt')}</div></div>`;
   if(c.d&&at&&c.st==='on')return`<div class="card hot"><h3>Go do it!</h3><p class="say">${esc(c.x)}</p><p>Then ${nm(c.p)} pays you ${c.amt}.</p></div>`;
@@ -2587,7 +2590,7 @@ function dares(){if(S.end){$('dare').innerHTML='<h2>Game’s over.</h2>';return}
  const w=S.C.filter(c=>c.p===S.me&&c.st==='ask'&&!seatOf(c.t));
  $('dare').innerHTML=(S.P.filter(p=>!p.out).length<2?`<h2>Dare somebody</h2><p>You need a friend first.</p>${B('invite','Add a friend','gold xl')}`:`<h2>Dare who?</h2>${folks('dw',[S.me])}<p>If they do it, they get your schmeckles.</p>`)+w.map(c=>`<div class="card"><p>Waiting on <b>${nm(c.t)}</b></p><p class="say">${esc(c.x)}</p><button class="link" data-a="pass:${c.i}" style="padding:0">Take it back</button></div>`).join('');if($('dw'))tapOne('dw',t=>A.out(t))}
 function board(){const r=S.P.map((p,i)=>({...p,i,n:worth(S,i)})).filter(p=>!p.out).sort((a,b)=>b.n-a.n),low=p=>p.n===r[r.length-1].n&&p.n<r[0].n;
- $('board').innerHTML=`<h2>Who’s winning</h2><ol class="rank">${r.map((p,k)=>`<li class="${p.i===S.me?'me':''}"><span class="p">${k+1}</span><div><b>${esc(p.name)} ${p.i===S.hat?CROWN:''}</b>${low(p)?`<small>${S.end?'Got eaten':'Gets eaten next'}</small>`:''}</div><span class="c">${low(p)?CHOMP:''}<span>${num(p.n)}</span></span></li>`).join('')}</ol>
+ $('board').innerHTML=`<h2>Who’s winning</h2><ol class="rank">${r.map((p,k)=>`<li class="${p.i===S.me?'me':''}"><span class="p">${k+1}</span><div><b>${esc(p.name)} ${p.i===S.hat?CROWN:''}</b>${low(p)?`<small>${S.end?'Got chomped':'Gets chomped next'}</small>`:''}</div><span class="c">${low(p)?CHOMP:''}<span>${num(p.n)}</span></span></li>`).join('')}</ol>
  ${B('invite','Add a friend','gold')}${S.end?'':'<p class="small"><button class="link" data-a="close">End the night now</button></p>'}`}
 
 /* ---------- sheets that slide up ---------- */
@@ -2602,7 +2605,7 @@ const folks=(id,skip=[],only)=>`<div class="pick tap" id="${id}">${S.P.map((p,i)
 const tapOne=(id,f)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(b)f(+b.dataset.p)}};
 const EMB=['Sing a love song to somebody here','Dance for 30 seconds with no music','Do 25 jumping jacks','Read your last text out loud','Slow dance with a chair','Get on one knee and propose to somebody’s shoe','Tell your most embarrassing story','Show us the worst picture of you on your phone','Call somebody and sing them Happy Birthday','Strut across the room like a supermodel','Talk in a baby voice until the next game ends','Do your best impression of somebody here','Do the worm','Act out your last argument, both sides','Serenade the fridge'];let deck=[];
 const A={
- how(){sheet(`<h2>How to play</h2><div class="how"><span>1</span><div>Tap who you think will win.</div></div><div class="how"><span>2</span><div>Get it right, get more schmeckles. Use them to dare your friends.</div></div><div class="how"><span>${CROWN}</span><div>The most schmeckles gets the crown and bosses everybody around. Anybody can steal it for ${STORE.hat[1]}.</div></div><div class="how"><span class="gf">${CHOMP}</span><div>The least gets eaten, and cleans up.</div></div><button class="btn gold xl" data-x>Got it</button>`)},
+ how(){sheet(`<h2>How to play</h2><div class="how"><span>1</span><div>Tap who you think will win.</div></div><div class="how"><span>2</span><div>Get it right, get more schmeckles. Use them to dare your friends.</div></div><div class="how"><span>${CROWN}</span><div>The most schmeckles gets the crown and bosses everybody around. Anybody can steal it for ${STORE.hat[1]}.</div></div><div class="how"><span class="gf">${CHOMP}</span><div>The least gets chomped, and cleans up.</div></div><button class="btn gold xl" data-x>Got it</button>`)},
  stake(k){const r=k==='A'?odds(S)[0]:k==='B'?odds(S)[1]:SIDES[k][1],c=S.P[S.me].c;if(S.G?.st!=='open')return tell('Too late. The game started.');if(!c)return tell('You’re out of schmeckles.');
   money('How much?',`<p>On <b>${SIDES[k]?SIDES[k][0].toLowerCase():team(k==='A'?S.G.a:S.G.b)}</b></p>`,c,a=>`get ${a+Math.round(a*(r-1))*(S.final?2:1)}`,(a,e)=>act({do:'bet',k,amt:a},e))},
  new(fresh){const ch=fresh?null:S.champ?.t.filter(i=>!S.P[i].out),keep=ch&&ch.length===S.champ.t.length;let a=keep?[...ch]:[],b=[];
@@ -2627,7 +2630,8 @@ const A={
   $('ok').onclick=async()=>{if(await act({do:'buy',k:'hat',h},$('er'))){shut();A.decree()}else{$('ok').hidden=true;load()}}},
  decree(){sheet(`<h2>Boss everybody around</h2><p>It counts until the next game ends.</p><div class="stack" id="dq" style="gap:9px">${['Everybody bows when I walk by','I pick the music','Somebody brings me a drink','Call me Your Highness'].map(t=>`<button class="opt side" style="display:block"><b>${t}</b></button>`).join('')}</div><form id="tf" class="stack"><label><b>Or make one up</b><input id="tx" maxlength="60"></label><p class="err" id="er" role="alert"></p><button class="btn">Do it</button></form>${no}`);const go=async x=>{if(await act({do:'decree',x},$('er')))shut()};$('dq').onclick=e=>{const b=e.target.closest('button');if(b)go(b.textContent)};$('tf').onsubmit=e=>{e.preventDefault();go($('tx').value)}},
  invite(){const live=!!CFG.api,u=location.href.split('#')[0]+'#'+key;const q=qrcode(0,'M');q.addData(u);q.make();
-  sheet(`<h2>Add a friend</h2>${live?`<p>Point their phone’s camera at this.</p><div id="qr">${q.createSvgTag({cellSize:4,margin:12,scalable:true})}</div><button class="btn alt" id="cp">Copy the link instead</button><h3>No phone?</h3><p>Type their name and play for them on yours.</p>`:''}<form id="af" class="stack"><label><b>Their name</b><input id="gn" maxlength="16" autocomplete="off"></label><p class="err" id="er" role="alert"></p><button class="btn xl" id="ok">Add them</button></form>${no}`);if(!live)$('gn').focus();
+  sheet(`<h2>Add a friend</h2>${live?`${navigator.share?'<button class="btn gold xl" id="sh">Send it to them</button>':''}<p>${navigator.share?'Or point':'Point'} their phone’s camera at this.</p><div id="qr">${q.createSvgTag({cellSize:4,margin:12,scalable:true})}</div><button class="btn alt" id="cp">Copy the link instead</button><h3>No phone?</h3><p>Type their name and play for them on yours.</p>`:''}<form id="af" class="stack"><label><b>Their name</b><input id="gn" maxlength="16" autocomplete="off"></label><p class="err" id="er" role="alert"></p><button class="btn xl" id="ok">Add them</button></form>${no}`);if(!live)$('gn').focus();
+  if($('sh'))$('sh').onclick=()=>navigator.share({title:document.title,url:u}).catch(()=>{});
   if(live)$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('cp').textContent='Copied'}catch{$('er').textContent=u}};
   $('af').onsubmit=async e=>{e.preventDefault();const n=$('gn').value.trim();if(!n){$('er').textContent='Need a name.';return}const old=cur;cur=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');const id=cur,y=await act({do:'join',n},$('er'));if(!y){cur=old;return}seats.push(id);store.set('seats',seats);store.set('si',{...store.get('si',{}),[S.me]:{id,n:S.P[S.me].name}});await swap(old);sheet(`<h2>${esc(n)} is in!</h2><button class="btn alt xl" id="more">Add another friend</button><button class="btn gold xl" data-x>That’s everybody</button>`);$('more').onclick=()=>A.invite()}},
  async edit(){const all=[CFG.api?me.id:'demo0',...seats],names=await Promise.all(seats.map(async id=>{if(!CFG.api)return DEMO.P.find(p=>p.id===id)?.name;try{const r=await(await fetch(`${CFG.api}?a=book&k=${encodeURIComponent(key)}&id=${id}&z=${Date.now()}`)).json();return r.s.P[r.s.me]?.name}catch{return'Somebody'}}));
@@ -2635,8 +2639,8 @@ const A={
   $('nn').value=S.P[S.me].name;$('ok').onclick=async()=>{if(await act({do:'join',n:$('nn').value},$('er')))shut()};
   $('sheet').querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{shut();swap(b.dataset.sw)});$('sheet').querySelectorAll('[data-left]').forEach(b=>b.onclick=async()=>{if(await act({do:'left',t:+b.dataset.left},$('er')))A.edit()})},
  take(i){act({do:'take',i:+i})},pass(i){const c=S.C.find(c=>c.i===+i);if(c.p===S.me)store.set('al'+cur,[...store.get('al'+cur,[]),`c${c.i}|${c.p}|${c.x}|mine`]);act({do:'pass',i:+i})},won(i,w){const c=S.C.find(c=>c.i===+i);sure(c.d?(+w===c.t?`${nm(+w)} did it?`:'They didn’t do it?'):`${nm(+w)} won it?`,c.d&&+w!==c.t?'You get your schmeckles back.':'','Yes',{do:'won',i:+i,w:+w})},loan(){act({do:'loan'})},saw(t){act({do:'saw',t:+t})},done(i){act({do:'done',i:+i})},
- final(){if(S.final)return act({do:'final'});sure('Last game of the night?','Wins pay double. When it’s over, the gator eats last place.','Yes, last game',{do:'final'},()=>A.new())},
- close(){sure('End the night?','First place wins. Last place gets eaten and cleans up.','End it',{do:'close'})},
+ final(){if(S.final)return act({do:'final'});sure('Last game of the night?','Wins pay double. When it’s over, the gator chomps last place.','Yes, last game',{do:'final'},()=>A.new())},
+ close(){sure('End the night?','First place wins. Last place gets chomped and cleans up.','End it',{do:'close'})},
  async again(){if(await act({do:'reopen'})&&S.final)act({do:'final'})},async oops(){if(await act({do:'reopen'}))act({do:'undo'})},finale(){finale()}};
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...r]=b.dataset.a.split(':');A[a](...r)});
 $('sheet').addEventListener('click',e=>{if(e.target.closest('[data-x]'))shut()});
@@ -2662,7 +2666,7 @@ function result(l){const n=l.net[S.me]??0,bet=l.G.bets.some(b=>b.p===S.me),w=l.w
 /* end of the night: last place goes in the gator, then the winner gets the crown */
 function finale(){const e=S.end;if(!e)return;const L=e.l,w=()=>big(e.w===S.me?'You win the night!':`${nm(e.w)} wins the night!`,net(S.P[e.w]),`The crown is ${e.w===S.me?'yours':'theirs'} until next time.`,{fw:1,crown:1});
  if(!L.length)return w();after=w;const me=L.includes(S.me),ns=L.map(i=>S.P[i].name);
- big(me&&L.length===1?'You got eaten!':`${team(L)} got eaten!`,'',me&&L.length===1?'You’re on cleanup.':'They’re on cleanup.',{eat:ns.join(' & '),name:1,wait:'The gator is hungry...',btn:'Who won?'})}
+ big(me&&L.length===1?'You got chomped!':`${team(L)} got chomped!`,'',me&&L.length===1?'You’re on cleanup.':'They’re on cleanup.',{eat:ns.join(' & '),name:1,wait:'The gator is hungry...',btn:'Who won?'})}
 
 /* ---------- getting in ---------- */
 function gate(){S=null;for(const t of['join','bet','dare','board'])$('t-'+t).hidden=true;$('nav').hidden=true;$('t-gate').hidden=false;$('hat').textContent='Invited guests only'}
