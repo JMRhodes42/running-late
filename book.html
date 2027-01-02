@@ -11,6 +11,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0e4247">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caveat+Brush&family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--deep:#0c2f33;--teal:#0e4247;--teal2:#16595c;--coral:#ff5a3c;--butter:#ffc93c;--paper:#fff3d6;--big:"Bowlby One","Arial Black",Impact,sans-serif;--hand:"Caveat Brush","Marker Felt","Comic Sans MS",cursive}
@@ -109,6 +110,8 @@ header.calm~main #deep i{animation:none;opacity:.5}
 main>section>.in>h2,#join h2{color:#fff3d6;text-shadow:0 3px 0 #06262b}main>section>.in>p{color:#fff3d6;font-weight:600}main>section>.in>.small .link{color:#fff3d6}#gate~*{color:inherit}
 .vs .opt.huge{border-radius:50%/48%;min-height:158px;padding:14px 16px;background:radial-gradient(ellipse 15% 11% at 31% 21%,#fff 0 60%,#fff0 100%),radial-gradient(circle at 42% 34%,#f1fffa,#c9f2e6 62%,#93d6c8);box-shadow:0 6px 0 #06262b}.vs .opt.huge b{font-size:24px}@media(min-width:620px){.vs{grid-template-columns:repeat(2,230px);justify-content:center;gap:26px}.vs .opt.huge{min-height:214px}}.vs .opt.huge:active{box-shadow:0 1px 0 #06262b}.vs .opt.huge.mine{background:radial-gradient(ellipse 15% 11% at 31% 21%,#fff 0 60%,#fff0 100%),radial-gradient(circle at 42% 34%,#ffe59a,#ffc93c 66%,#eba92a)}
 .btn{box-shadow:0 5px 0 #06262b}@media(prefers-reduced-motion:reduce){#deep i{opacity:.5}}
+.bigc{display:block;width:150px;height:auto;margin:0 auto 4px;animation:cdrop .7s cubic-bezier(.3,1.5,.5,1)}@keyframes cdrop{from{transform:translateY(-130px) rotate(-14deg);opacity:0}}
+.go{animation:go .45s ease-in-out infinite alternate}@keyframes go{to{opacity:.45}}
 </style>
 <main>
  <div id="deep" aria-hidden="true"><i style="left:5%;top:330px;width:15px;height:15px;animation-delay:-0s;animation-duration:8.8s"></i><i style="left:12%;top:560px;width:9px;height:9px;animation-delay:-2.1s;animation-duration:9.1s"></i><i style="left:3%;top:760px;width:24px;height:24px;animation-delay:-4.3s;animation-duration:11.9s"></i><i style="left:20%;top:250px;width:7px;height:7px;animation-delay:-5.2s;animation-duration:10.8s"></i><i style="left:33%;top:470px;width:11px;height:11px;animation-delay:-1.3s;animation-duration:8.3s"></i><i style="left:46%;top:700px;width:8px;height:8px;animation-delay:-3.4s;animation-duration:9.0s"></i><i style="left:57%;top:300px;width:9px;height:9px;animation-delay:-6.1s;animation-duration:10.1s"></i><i style="left:69%;top:610px;width:13px;height:13px;animation-delay:-2.7s;animation-duration:11.6s"></i><i style="left:81%;top:420px;width:7px;height:7px;animation-delay:-0.7s;animation-duration:7.8s"></i><i style="left:93%;top:270px;width:20px;height:20px;animation-delay:-3.8s;animation-duration:10.4s"></i><i style="left:96%;top:540px;width:11px;height:11px;animation-delay:-5.6s;animation-duration:10.3s"></i><i style="left:88%;top:780px;width:16px;height:16px;animation-delay:-1.8s;animation-duration:11.9s"></i></div>
@@ -2589,19 +2592,39 @@ function bawk(){navigator.vibrate?.([60,540,60,540,350]);noise('bawk')}
 /* the same id and password the invite already saved on this phone */
 let key='',me=store.get('me',null);if(!me?.id){me={id:Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')};store.set('me',me)}
 let ui={},S=null,tab='bet',busy=0,DEMO=null,cur=me.id,seats=store.get('seats',[]);
-async function call(m){if(!CFG.api){const id=cur;if(m){const t=JSON.parse(JSON.stringify(DEMO));try{play(t,id,m,Math.random,Date.now())}catch(e){return{ok:false,say:e.message.slice(1)}}DEMO=t;store.set('bookdemo13',DEMO)}return{ok:true,s:JSON.parse(JSON.stringify(view(DEMO,id)))}}
- const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(m?CFG.api:`${CFG.api}?a=book&k=${encodeURIComponent(key)}&id=${cur}&v=${S?S.n+(S.me<0?'x':''):''}&z=${Date.now()}`,m?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'book',k:key,id:cur,m}),signal:c.signal}:{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
+const call=m=>callAs(cur,m);
+async function callAs(id,m){if(!CFG.api){if(m){const t=JSON.parse(JSON.stringify(DEMO));try{play(t,id,m,Math.random,Date.now())}catch(e){return{ok:false,say:e.message.slice(1)}}DEMO=t;store.set('bookdemo13',DEMO)}return{ok:true,s:JSON.parse(JSON.stringify(view(DEMO,id)))}}
+ const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(m?CFG.api:`${CFG.api}?a=book&k=${encodeURIComponent(key)}&id=${id}&v=${S&&!boot&&!full?S.n+(S.me<0?'x':''):''}&z=${Date.now()}`,m?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'book',k:key,id,m}),signal:c.signal}:{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
 function offline(t){$('off').hidden=!t;$('off').textContent=t||''}
-async function load(){if(busy)return;try{const r=await call();if(busy)return;if(r.error==='key')return gate();if(!r.ok)throw 0;offline('');if(!r.same)take(r.s)}catch{offline(S?'Lost the signal. Trying again.':'Can’t reach the game. Trying again.')}}
+/* boot: what this phone saw last time, shown until the sheet answers. ep: a slow answer never wipes out a newer tap */
+let pend=0,ep=0,boot=0,full=0,chain=Promise.resolve(),tapped=null;addEventListener('click',e=>{tapped=e.target.closest?.('button')},true);addEventListener('submit',e=>{tapped=e.submitter||tapped},true);
+const remember=()=>{if(CFG.api&&S&&S.me>=0)store.set('last',{cur,s:S})};
+async function load(){if(busy||pend)return;const e=ep;try{const r=await call();if(busy||pend||e!==ep)return;if(r.error==='key')return gate();if(!r.ok)throw 0;offline('');full=0;if(boot){boot=0;if(!r.same)S=null}if(!r.same)take(r.s)}catch{if(e===ep)offline(S&&!boot?'Lost the signal. Trying again.':'Can’t reach the game. Trying again.')}}
 /* every tap goes through here. Returns true if it stuck. */
-const swap=id=>{cur=id;S=null;Q=[];busy=0;return load()};
-async function act(m,err){if(busy)return false;busy++;document.body.style.cursor='progress';try{const r=await call(m);if(r.ok){offline('');take(r.s);return true}const t=r.say||'That didn’t go through. Try again.';err?err.textContent=t:tell(t);return false}catch{const t='No answer. Check the score before you tap it again.';err?err.textContent=t:tell(t);return false}finally{busy--;document.body.style.cursor='';setTimeout(pump,50)}}
-function take(s){const first=!S,old=S;S=s;paint();if(s.me<0)return;
+const swap=id=>{cur=id;S=null;boot=0;ep++;Q=[];busy=0;return load()};
+/* these wait for the sheet: two people could want the same thing at once, or the gator has to roll for it */
+const WAIT=['join','buy','loan'];
+async function act(m,err){if(busy)return false;ep++;
+ /* the phone plays it right now by the same rules, then tells the sheet */
+ if(CFG.api&&S&&!boot&&S.me>=0&&!WAIT.includes(m.do)){let t=JSON.parse(JSON.stringify(S));t.P[S.me].id=cur;try{play(t,cur,m,Math.random,Date.now())}catch{t=null}
+  if(t){const who=cur;pend++;take(JSON.parse(JSON.stringify(view(t,cur))));chain=chain.then(()=>tellSheet(m,who));setTimeout(pump,50);return true}}
+ const b=tapped;busy++;b?.classList.add('go');try{await chain;const r=await call(m);if(r.ok){offline('');if(boot||m.do==='join'&&S?.me<0){boot=0;S=null}take(r.s);return true}const t=r.say||'That didn’t go through. Try again.';err?err.textContent=t:tell(t);return false}catch{const t='No answer. Check the score before you tap it again.';err?err.textContent=t:tell(t);return false}finally{busy--;b?.classList.remove('go');setTimeout(pump,50)}}
+let bad=0;
+async function tellSheet(m,who,own=who){if(bad){if(!--pend){bad=0;load()}return}let r,say='';
+ try{r=await callAs(who,m);if(!r.ok)say=r.say||'That didn’t go through. Try again.'}catch{say='No answer. Check the score before you tap it again.'}
+ pend--;if(say){ep++;full=1;if(pend)bad=1;if(own===cur){tell(say);if(!pend)load()}return}
+ offline('');if(pend||who!==cur){if(!pend)load();return}
+ /* same result it already showed, so don't show it twice */
+ if(m.do==='settle'&&r.s.last)store.set('seen'+cur,r.s.last.no+'|'+r.s.last.net.join());take(r.s)}
+function take(s){const first=!S,old=S;S=s;paint();remember();if(s.me<0)return;
  const l=s.last,lk=l&&l.no+'|'+l.net.join(),seen=store.get('seen'+cur,null);if(l&&lk!==seen){store.set('seen'+cur,lk);if(!first&&!(old.last&&old.last.no>l.no))result(l)}
  if(s.end&&!old?.end&&!first){if($('show').hidden)finale();else after=finale}
  if(!first&&!s.end&&!s.stole&&old.hat===s.me&&s.hat!=null&&s.hat!==s.me)Q.push({who:cur,t:`${s.P[s.hat].name} took your crown.`,m:'Take it off and hand it over, Your Highness.'});
  if(!first&&!s.end&&s.stole&&old.hat===s.me&&s.hat!==s.me)Q.push({who:cur,t:`${s.P[s.hat].name} stole your crown!`,m:`Take it off and hand it over. You gonna take that? It’s ${STORE.hat[1]} on the Play screen to get it back.`});
- news(s,first)}
+ news(s,first);
+ /* last in line, so it lands after the dare and bet messages */
+ if(!first&&!s.end&&!s.stole&&s.hat!=null&&old.hat!==s.hat){const was=old.hat!=null&&old.hat!==s.hat?` Go take it off ${s.P[old.hat].name}’s head.`:'';if(s.hat===s.me)Q.push({who:cur,crown:1,t:'You’ve got the crown!',m:`You’ve got the most schmeckles.${was}`});else if(seatOf(s.hat))Q.push({who:cur,crown:2,t:`${s.P[s.hat].name} gets the crown!`,m:`Most schmeckles wears it.${was}`})}
+ pump()}
 /* pop-ups for things aimed at you. Each shows once, even if you open the page later. */
 let Q=[];
 function news(s,first){const k='al'+cur,had=store.get(k,[]),now=[],me=s.me,nmr=i=>s.P[i].name,add=(key,e,late=true)=>{if(had.includes(key))return;now.push(key);if(late||!first)Q.push({...e,who:cur})};
@@ -2617,8 +2640,9 @@ function news(s,first){const k='al'+cur,had=store.get(k,[]),now=[],me=s.me,nmr=i
  if(!s.end)for(const o of [...s.O].reverse())if(o.st==='on'&&o.p!==me&&(o.t===me||o.k==='decree'))add(`o${o.i}|${o.p}|${o.x}`,o.k==='decree'?{t:`${nmr(o.p)} has the crown and says:`,b:o.x,m:'You have to until the next game ends.'}:{t:`${nmr(o.p)} bought ${STORE[o.k][0].toLowerCase()} on you.`,b:o.x,m:STORE[o.k][2]});
  if(now.length)store.set(k,[...had,...now].slice(-150));pump()}
 function pump(){document.title=(Q.length?`(${Q.length}) `:'')+'Schmeckle Chomp';if(!Q.length||dlg.open||!$('show').hidden||document.hidden||busy)return;const e=Q.shift();document.title=(Q.length?`(${Q.length}) `:'')+'Schmeckle Chomp';if(e.who!==cur)return pump();
+ if(e.crown===1&&(S.hat!==S.me||S.end))return pump();
  const c=e.c!=null&&S.C.find(c=>c.i===e.c);if(e.c!=null&&c?.st!=='ask')return pump();
- sheet(`<h2>${esc(e.t)}</h2>${e.b?`<p class="say">${esc(e.b)}</p>`:''}<p>${esc(e.m)}</p><p class="err" id="er" role="alert"></p>${c?`<button class="btn" id="yes">${c.d?'I’ll do it':'I’m in'}</button><button class="btn alt" id="nah">No way</button><button class="link" data-x>Later</button>`:'<button class="btn gold" data-x>Got it</button>'}`);
+ sheet(`${e.crown?'<img class="bigc" src="gator-crown.webp" alt="">':''}<h2>${esc(e.t)}</h2>${e.b?`<p class="say">${esc(e.b)}</p>`:''}<p>${esc(e.m)}</p><p class="err" id="er" role="alert"></p>${c?`<button class="btn" id="yes">${c.d?'I’ll do it':'I’m in'}</button><button class="btn alt" id="nah">No way</button><button class="link" data-x>Later</button>`:e.crown===1&&!S.dec?'<button class="btn gold xl" id="boss">Boss everybody around</button><button class="link" data-x>Later</button>':'<button class="btn gold" data-x>Got it</button>'}`);if($('boss'))$('boss').onclick=()=>A.decree();
  if(c){const sk='sn'+c.i+c.x;if(!store.get(sk,0))store.set(sk,Date.now());$('yes').onclick=()=>takeIt(c,$('er'));$('nah').onclick=async()=>{if(c.d)return chicken(c);if(await act({do:'pass',i:c.i},$('er')))shut()}}
  if(e.bawk)bawk();else if(!e.quiet){[660,880,660,990].forEach((f,i)=>setTimeout(()=>tone(f,.14,.3,f),i*120));navigator.vibrate?.([80,60,80])}}
 
@@ -2629,7 +2653,7 @@ const B=(act,label,cls='')=>`<button class="btn ${cls}" data-a="${act}">${label}
 function paint(){const inn=S.me>=0,p=S.P[S.me];$('t-gate').hidden=true;$('t-join').hidden=inn;$('nav').hidden=!inn;for(const t of['bet','dare','board']){$('t-'+t).hidden=!inn||tab!==t;$('n-'+t).setAttribute('aria-selected',tab===t)}
  $('who').hidden=!inn;if(inn)$('who').innerHTML='<span>'+esc(p.name)+'</span> <u>Edit</u>';const mine=CFG.api?me.id:'demo0',other=seats.includes(cur);$('forwho').hidden=!other;if(other)$('forwho').innerHTML=`You’re playing for ${inn?esc(p.name):'somebody'}. <button class="link" id="back">Switch back to you</button>`,$('back').onclick=()=>swap(mine);
  $('chips').innerHTML=num(inn?p.c:100);const ride=inn&&S.G?S.G.bets.filter(b=>b.p===S.me).reduce((a,b)=>a+b.amt,0):0;$('sub').textContent='schmeckles';
- $('hg').classList.toggle('king',!!S.end);$('hat').textContent=S.hat==null?'No crown yet':S.hat===S.me?'You’ve got the crown':`${S.P[S.hat].name} has the crown`;if(!inn){if(!$('name').value&&me.n)$('name').value=me.n;return}
+ $('hg').classList.toggle('king',!!S.end);$('hat').textContent=S.hat==null?(S.g?'Tied for the crown':'No crown yet'):S.hat===S.me?'You’ve got the crown':`${S.P[S.hat].name} has the crown`;if(!inn){if(!$('name').value&&me.n)$('name').value=me.n;return}
  const todo=S.C.some(c=>(c.t===S.me&&c.st==='ask')||(c.st==='on'&&c.p===S.me))||S.P.some((q,i)=>i!==S.me&&q.dare);$('n-bet').classList.toggle('dot',tab!=='bet'&&(todo||(S.G?.st==='open'&&!ride)));
  play_();dares();board()}
 /* the friends I added on this phone, by their spot in the game */
@@ -2712,7 +2736,9 @@ const A={
   const amt=(x,own)=>money('How much?',`<p class="say">${esc(x)}</p>`,S.P[S.me].c,()=>'if they do it',(a,e)=>act({do:'call',d:true,t,x,amt:a,s:!!seatOf(t)},e).then(y=>{if(y){tab='bet';paint();scrollTo({top:0});if(!seatOf(t))Q.push({who:cur,t:`${n} got dared!`,m:own?'It’s on their phone now. You kiss your mother with that mouth?':'It’s on their phone now.',quiet:true})}return y}));
   $('dq').onclick=e=>{const b=e.target.closest('button');if(b)amt(b.textContent)};$('tf').onsubmit=e=>{e.preventDefault();const x=$('tx').value.trim();x?amt(x,1):$('tx').focus()}},
  /* friends with no phone can't tap "I'll do it," so the person who dared them answers for them */
- async did(i){const c=S.C.find(c=>c.i===+i);if(c.st==='ask'){if(busy)return;busy++;const old=cur;let y;try{cur=seatOf(c.t);y=await call({do:'take',i:+i})}catch{}finally{cur=old;busy--}if(!y?.ok)return tell(y?.say||'That didn’t go through. Try again.')}act({do:'won',i:+i,w:c.t})},
+ async did(i){const c=S.C.find(c=>c.i===+i);if(c.st==='ask'){const sid=seatOf(c.t),m={do:'take',i:+i};if(busy)return;
+   if(CFG.api&&!boot){let t=JSON.parse(JSON.stringify(S));t.P[c.t].id=sid;try{play(t,sid,m,Math.random,Date.now())}catch{return tell('That didn’t go through. Try again.')}const own=cur;t.P.forEach(p=>delete p.id);t.me=S.me;S=t;ep++;pend++;chain=chain.then(()=>tellSheet(m,sid,own))}
+   else{busy++;let y;try{y=await callAs(sid,m)}catch{}finally{busy--}if(!y?.ok)return tell(y?.say||'That didn’t go through. Try again.')}}act({do:'won',i:+i,w:c.t})},
  didnt(i){const c=S.C.find(c=>c.i===+i);if(c.st==='ask')A.pass(i);else act({do:'won',i:+i,w:c.p})},
  bawk(i){bawk();act({do:'bawk',i:+i})},
  steal(){const c=STORE.hat[1],p=S.P[S.me],h=S.hat;if(p.c<c)return tell(`It’s ${c}. You have ${p.c}. Know your place.`);
@@ -2723,7 +2749,7 @@ const A={
   sheet(`<h2>Add a friend</h2>${live?`${navigator.share?'<button class="btn gold xl" id="sh">Send it to them</button>':''}<p>${navigator.share?'Or point':'Point'} their phone’s camera at this.</p><div id="qr">${q.createSvgTag({cellSize:4,margin:12,scalable:true})}</div><button class="btn alt" id="cp">Copy the link instead</button><h3>No phone?</h3><p>Type their name and play for them on yours.</p>`:''}<form id="af" class="stack"><label><b>Their name</b><input id="gn" maxlength="16" autocomplete="off"></label><p class="err" id="er" role="alert"></p><button class="btn xl" id="ok">Add them</button></form>${no}`);if(!live)$('gn').focus();
   if($('sh'))$('sh').onclick=()=>navigator.share({title:document.title,url:u}).catch(()=>{});
   if(live)$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('cp').textContent='Copied'}catch{$('er').textContent=u}};
-  $('af').onsubmit=async e=>{e.preventDefault();const n=$('gn').value.trim();if(!n){$('er').textContent='Need a name.';return}const old=cur;cur=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');const id=cur,y=await act({do:'join',n},$('er'));if(!y){cur=old;return}seats.push(id);store.set('seats',seats);store.set('si',{...store.get('si',{}),[S.me]:{id,n:S.P[S.me].name}});await swap(old);sheet(`<h2>${esc(n)} is in!</h2><button class="btn alt xl" id="more">Add another friend</button><button class="btn gold xl" data-x>That’s everybody</button>`);$('more').onclick=()=>A.invite()}},
+  $('af').onsubmit=async e=>{e.preventDefault();const n=$('gn').value.trim();if(!n){$('er').textContent='Need a name.';return}const old=cur,om=S.me;cur=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');const id=cur,y=await act({do:'join',n},$('er'));if(!y){cur=old;return}seats.push(id);store.set('seats',seats);store.set('si',{...store.get('si',{}),[S.me]:{id,n:S.P[S.me].name}});{const z=S;cur=old;z.me=om;S=null;Q=[];ep++;take(z)}sheet(`<h2>${esc(n)} is in!</h2><button class="btn alt xl" id="more">Add another friend</button><button class="btn gold xl" data-x>That’s everybody</button>`);$('more').onclick=()=>A.invite()}},
  async edit(){const all=[CFG.api?me.id:'demo0',...seats],names=await Promise.all(seats.map(async id=>{if(!CFG.api)return DEMO.P.find(p=>p.id===id)?.name;try{const r=await(await fetch(`${CFG.api}?a=book&k=${encodeURIComponent(key)}&id=${id}&z=${Date.now()}`)).json();return r.s.P[r.s.me]?.name}catch{return'Somebody'}}));
   sheet(`<h2>Your name</h2><input id="nn" aria-label="Your name" maxlength="16" autocomplete="off"><p class="err" id="er" role="alert"></p><button class="btn" id="ok">Save it</button>${seats.length?`<h3>Play for somebody else</h3><div class="pick">${seats.map((id,i)=>names[i]&&id!==cur?`<button data-sw="${id}">${esc(names[i])}</button>`:'').join('')}</div>`:''}<h3>Who’s here</h3><div>${S.P.map((p,i)=>`<div class="man"><span>${esc(p.name)}${p.out?', gone home':''}</span>${i===S.me?'':`<button class="link" data-left="${i}">${p.out?'They’re back':'They left'}</button>`}</div>`).join('')}</div>${no}`);
   $('nn').value=S.P[S.me].name;$('ok').onclick=async()=>{if(await act({do:'join',n:$('nn').value},$('er')))shut()};
@@ -2784,7 +2810,7 @@ function gate(){S=null;for(const t of['join','bet','dare','board'])$('t-'+t).hid
 $('gate').onsubmit=e=>{e.preventDefault();key=$('pw').value.trim().toLowerCase();store.set('bk',key);load()};
 $('join').onsubmit=async e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return tell('You forgot your own name?');if(await act({do:'join',n})){scrollTo({top:0});if(!store.get('how',0)){store.set('how',1);A.how()}}};
 
-(async()=>{key=decodeURIComponent(location.hash.slice(1)).toLowerCase()||store.get('bk','')||store.get('k','');if(CFG.api&&!key)gate();else{if(key)store.set('bk',key);await load()}
+(async()=>{key=decodeURIComponent(location.hash.slice(1)).toLowerCase()||store.get('bk','')||store.get('k','');if(CFG.api&&!key)gate();else{if(key)store.set('bk',key);if(CFG.api){boot=1;const l=store.get('last',null);S=l?.cur===cur?l.s:view(fresh(),cur);if(l?.cur!==cur&&me.n===undefined&&!store.get('how',0)||l?.cur===cur)paint();else S=null,boot=0}await load()}
  if(CFG.api)setInterval(()=>{if(!document.hidden&&key)load()},6000);document.addEventListener('visibilitychange',()=>document.hidden||!key||load().then(pump))})();
 }
 </script>
