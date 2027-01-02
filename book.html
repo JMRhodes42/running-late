@@ -199,7 +199,7 @@ function play(S, id, m, rnd, when) {
   const pay = a => { if (int(a) < 1 || a > my.c) no('You don’t have that many schmeckles.'); my.c -= a; };
   const endDecree = () => { S.dec = false; S.O.forEach(o => { if (o.k === 'decree' && o.st === 'on') o.st = 'done'; }); };
   /* the crown follows the lead. A stolen one stays put until the next game ends. */
-  const crown = () => { if (S.stole || P.every(p => p.out)) return; const w = P.map((p, i) => i).filter(i => !P[i].out), top = Math.max(...w.map(i => worth(S, i))), t = w.filter(i => worth(S, i) === top); if (t.length === 1 && t[0] !== S.hat) { log(nm(t[0]) + (S.hat == null ? ' gets the crown.' : ' takes the crown from ' + nm(S.hat) + '.')); S.hat = t[0]; endDecree(); } };
+  const crown = () => { if (S.stole || P.every(p => p.out)) return; const w = P.map((p, i) => i).filter(i => !P[i].out), top = Math.max(...w.map(i => worth(S, i))), t = w.filter(i => worth(S, i) === top); if (t.includes(S.hat) || t.length === w.length) return; const to = t[S.g % t.length]; log(nm(to) + (S.hat == null ? ' gets the crown.' : ' takes the crown from ' + nm(S.hat) + '.')); S.hat = to; endDecree(); };
   if (S.end && m.do !== 'reopen') no('The Book is closed.');
   switch (m.do) {
     case 'game': { if (G) no('There’s already a game up.'); const a = (m.a || []).map(who), b = (m.b || []).map(who); if (!a.length || a.length > 2 || a.length !== b.length || new Set([...a, ...b]).size !== a.length * 2) no('Pick two teams, same size.');
